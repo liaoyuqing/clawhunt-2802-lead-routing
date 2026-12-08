@@ -31,7 +31,7 @@ CHECKS = (
     ("loopback-host", LOOPBACK_HOST),
     ("wildcard-ip", WILDCARD_IP),
     ("platform-token", PLATFORM_TOKEN),
-    ("bearer-token", BEARER),
+    ("auth-header-token", BEARER),
     ("windows-drive-path", DRIVE_PATH),
     ("long-hex-secret", LONG_HEX),
     ("unfinished-marker", UNFINISHED),

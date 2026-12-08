@@ -70,7 +70,7 @@ python scripts/self_scan.py                # SELF-SCAN | hits=0 | verdict=PASS
 本机真实输出（`docs/checks/pytest-sqlite.log` 末行）：
 
 ```text
-61 passed, 1 warning in 1.29s
+61 passed, 1 warning in 1.22s
 ```
 
 `docs/checks/ac-states.log` 片段：
@@ -103,7 +103,7 @@ NEGATIVE-CONTROL | verdict=DETECTED（映射被对调后断言如期变红）
 python -m pytest -q tests/test_rules_offline.py
 ```
 
-真实输出（`docs/checks/pytest-offline.log`）：`11 passed, 1 warning in 0.03s`。它断言的是规则判定本身：
+真实输出（`docs/checks/pytest-offline.log`）：`11 passed, 1 warning in 0.06s`。它断言的是规则判定本身：
 四类来源的归属组与承接人、A 组在跟最少者、并列时按入职日期与工号决胜、每条判定都带规则 ID、
 方向无法识别时落公海且主管通知数为 1、候选快照按负载排序。HTTP + 数据库路径（第 3 节全量 61 条）验证的是
 同一套判定的落地效果，两条路径结论一致。
@@ -250,7 +250,7 @@ tests/test_auth.py .........                                              [100%]
 ## 12. 仓库卫生闸门
 
 `scripts/self_scan.py` 扫描仓库内全部文本文件，检查 9 类标记：回环地址（IP 与主机名两种写法）、通配地址、
-平台令牌前缀、`Bearer ` 头字面量、Windows 盘符绝对路径、40 位十六进制串、口令赋值、以及未完成标记。
+平台令牌前缀、认证头字面量（形如「方案名 + 空格 + 长令牌」）、Windows 盘符绝对路径、40 位十六进制串、口令赋值、以及未完成标记。
 命中任意一项即打印 `SELF-SCAN | HIT | <文件>:<检查项>@line<N>` 并返回 1；它是 `scripts/run_all.py` 的最后一步，
 任何一次提交前都必须让它保持 PASS。本机真实输出（`docs/checks/self-scan.log`）：
 

@@ -36,7 +36,7 @@ RUN-ALL | steps=4 | failures=0
 全量用例（`docs/checks/pytest-sqlite.log`）：
 
 ```text
-61 passed, 1 warning in 1.29s
+61 passed, 1 warning in 1.22s
 ```
 
 仅有的 1 条 warning 来自 starlette TestClient 内部对 anyio 私有别名的引用（`anyio.abc.BlockingPortal` 弃用提示），
@@ -48,7 +48,7 @@ RUN-ALL | steps=4 | failures=0
 python -m pytest -q tests/test_rules_offline.py
 ```
 
-真实结果（`docs/checks/pytest-offline.log`）：`11 passed, 1 warning in 0.03s`。
+真实结果（`docs/checks/pytest-offline.log`）：`11 passed, 1 warning in 0.06s`。
 这组用例只构造纯函数层的 `Catalog` / `LeadFacts` / `RuleConfig`，不建表、不连库，用于在任意机器上确定性复跑规则判定本身；
 HTTP + 数据库路径的 61 条用例验证同一套判定的落地效果，两条路径结论一致。
 
@@ -125,7 +125,7 @@ python -m pytest -q
 61 passed, 1 warning in 89.73s (0:01:29)
 ```
 
-PG 版本 16.16，经 SSH 隧道访问，耗时主要花在每条请求的网络往返上（SQLite 为 1.29s）。
+PG 版本 16.16，经 SSH 隧道访问，耗时主要花在每条请求的网络往返上（SQLite 为 1.22s）。
 
 ### 7.1 PG 复跑抓到的一个真实缺陷（已修）
 
@@ -164,7 +164,7 @@ pip install -r requirements.txt
 python -m pytest -q -p no:warnings
 ```
 
-副本运行结果见 `docs/checks/clean-verify.log`：`61 passed in 1.32s`，`exit_code=0`。
+副本运行结果见 `docs/checks/clean-verify.log`：`61 passed in 2.72s`，`exit_code=0`。
 副本目录不含 `.git` 与任何缓存，日志已由 `scripts/sanitize_log.py` 处理（该次残留为 0，无需替换）。
 
 ## 10. 结论
