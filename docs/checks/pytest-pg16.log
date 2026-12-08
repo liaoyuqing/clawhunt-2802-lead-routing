@@ -1,0 +1,58 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0 -- <venv>
+cachedir: .pytest_cache
+rootdir: <abs-path>
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 41 items
+
+tests/test_ac1_ownership.py::test_four_source_leads_route_to_expected_owner PASSED [  2%]
+tests/test_ac1_ownership.py::test_channel_lead_goes_to_channel_owner_not_to_a_group PASSED [  4%]
+tests/test_ac1_ownership.py::test_referral_uses_referrer_team_even_when_direction_points_elsewhere PASSED [  7%]
+tests/test_ac1_ownership.py::test_each_created_lead_has_exactly_one_assignment_record PASSED [  9%]
+tests/test_ac1_ownership.py::test_seeded_loads_match_the_requirement PASSED [ 12%]
+tests/test_ac2_least_load.py::test_a_group_lead_goes_to_the_consultant_with_three_active_leads PASSED [ 14%]
+tests/test_ac2_least_load.py::test_least_loaded_consultant_is_recomputed_after_each_assignment PASSED [ 17%]
+tests/test_ac2_least_load.py::test_b_group_lead_goes_to_the_lighter_consultant PASSED [ 19%]
+tests/test_ac3_rule_trace.py::test_every_record_has_a_rule_id_and_hit_reason PASSED [ 21%]
+tests/test_ac3_rule_trace.py::test_rule_chain_covers_all_four_sources PASSED [ 24%]
+tests/test_ac3_rule_trace.py::test_candidate_snapshot_records_loads_for_assignments PASSED [ 26%]
+tests/test_ac4_public_pool.py::test_unrecognized_direction_goes_to_public_pool PASSED [ 29%]
+tests/test_ac4_public_pool.py::test_supervisor_receives_exactly_one_notification PASSED [ 31%]
+tests/test_ac4_public_pool.py::test_public_pool_listing_contains_the_lead_with_reason PASSED [ 34%]
+tests/test_ac4_public_pool.py::test_pool_record_is_the_only_record_and_keeps_rule_id PASSED [ 36%]
+tests/test_negative_and_edges.py::test_unknown_source_is_rejected_without_side_effects PASSED [ 39%]
+tests/test_negative_and_edges.py::test_missing_operator_header_is_rejected PASSED [ 41%]
+tests/test_negative_and_edges.py::test_missing_org_header_is_rejected PASSED [ 43%]
+tests/test_negative_and_edges.py::test_unknown_org_is_rejected PASSED    [ 46%]
+tests/test_negative_and_edges.py::test_malformed_org_id_is_rejected PASSED [ 48%]
+tests/test_negative_and_edges.py::test_lead_from_another_org_is_not_visible PASSED [ 51%]
+tests/test_negative_and_edges.py::test_site_from_another_org_is_rejected PASSED [ 53%]
+tests/test_negative_and_edges.py::test_tie_break_uses_seniority_then_employee_no PASSED [ 56%]
+tests/test_negative_and_edges.py::test_closed_leads_do_not_count_as_active PASSED [ 58%]
+tests/test_negative_and_edges.py::test_soft_deleted_consultant_is_excluded PASSED [ 60%]
+tests/test_negative_and_edges.py::test_channel_lead_without_channel_owner_falls_back_to_pool PASSED [ 63%]
+tests/test_negative_and_edges.py::test_referral_with_unknown_member_falls_back_to_pool PASSED [ 65%]
+tests/test_negative_and_edges.py::test_referral_member_without_team_falls_back_to_pool PASSED [ 68%]
+tests/test_negative_and_edges.py::test_missing_direction_and_unmatched_source_both_fall_back PASSED [ 70%]
+tests/test_negative_and_edges.py::test_idempotency_key_reuses_lead_and_keeps_single_record PASSED [ 73%]
+tests/test_negative_and_edges.py::test_direction_longer_than_limit_is_rejected PASSED [ 75%]
+tests/test_negative_and_edges.py::test_unknown_lead_id_returns_404 PASSED [ 78%]
+tests/test_rule_config.py::test_shipped_config_loads_with_four_rules PASSED [ 80%]
+tests/test_rule_config.py::test_base_config_loads PASSED                 [ 82%]
+tests/test_rule_config.py::test_duplicate_rule_id_is_rejected PASSED     [ 85%]
+tests/test_rule_config.py::test_unsupported_action_is_rejected PASSED    [ 87%]
+tests/test_rule_config.py::test_two_fallback_rules_are_rejected PASSED   [ 90%]
+tests/test_rule_config.py::test_fallback_must_use_the_largest_priority PASSED [ 92%]
+tests/test_rule_config.py::test_unknown_template_field_is_rejected PASSED [ 95%]
+tests/test_rule_config.py::test_empty_rule_list_is_rejected PASSED       [ 97%]
+tests/test_rule_config.py::test_missing_direction_map_is_rejected PASSED [100%]
+
+============================== warnings summary ===============================
+<venv>
+  <venv> DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 41 passed, 1 warning in 161.88s (0:02:41) ==================

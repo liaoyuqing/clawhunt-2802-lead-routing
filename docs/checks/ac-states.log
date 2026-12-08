@@ -1,0 +1,21 @@
+﻿AC=1 | item=官网线索归属组 | expected=招商 A 组 | actual=招商 A 组 | verdict=PASS | evidence=tests/test_ac1_ownership.py
+AC=1 | item=官网线索承接人 | expected=A-001 | actual=A-001 | verdict=PASS | evidence=tests/test_ac1_ownership.py
+AC=1 | item=活动转化线索归属组 | expected=招商 B 组 | actual=招商 B 组 | verdict=PASS | evidence=tests/test_ac1_ownership.py
+AC=1 | item=活动转化线索承接人 | expected=B-001 | actual=B-001 | verdict=PASS | evidence=tests/test_ac1_ownership.py
+AC=1 | item=会员转介绍线索归属组 | expected=招商 B 组 | actual=招商 B 组 | verdict=PASS | evidence=tests/test_ac1_ownership.py
+AC=1 | item=会员转介绍线索承接人 | expected=B-001 | actual=B-001 | verdict=PASS | evidence=tests/test_ac1_ownership.py
+AC=1 | item=渠道线索归属组 | expected=None | actual=None | verdict=PASS | evidence=tests/test_ac1_ownership.py
+AC=1 | item=渠道线索承接人 | expected=C-001 | actual=C-001 | verdict=PASS | evidence=tests/test_ac1_ownership.py
+AC=4 | item=无法识别方向线索 owner | expected=None | actual=None | verdict=PASS | evidence=tests/test_ac4_public_pool.py
+AC=4 | item=公海状态 | expected=public_pool | actual=public_pool | verdict=PASS | evidence=tests/test_ac4_public_pool.py
+AC=4 | item=主管通知条数 | expected=1 | actual=1 | verdict=PASS | evidence=tests/test_ac4_public_pool.py
+AC=4 | item=通知接收人 | expected=S-001 | actual=S-001 | verdict=PASS | evidence=tests/test_ac4_public_pool.py
+AC=4 | item=公海列表含该线索 | expected=1 | actual=1 | verdict=PASS | evidence=tests/test_ac4_public_pool.py
+AC=3 | item=分配记录条数 | expected=5 | actual=5 | verdict=PASS | evidence=tests/test_ac3_rule_trace.py
+AC=3 | item=每条记录规则ID非空 | expected=True | actual=True | verdict=PASS | evidence=tests/test_ac3_rule_trace.py
+AC=3 | item=规则ID取自规则配置 | expected=True | actual=True | verdict=PASS | evidence=tests/test_ac3_rule_trace.py
+AC=3 | item=规则优先级序列 | expected=[30, 30, 20, 10, 999] | actual=[30, 30, 20, 10, 999] | verdict=PASS | evidence=tests/test_ac3_rule_trace.py
+AC=2 | item=A组线索承接人 | expected=A-001 | actual=A-001 | verdict=PASS | evidence=tests/test_ac2_least_load.py
+AC=2 | item=候选负载快照 | expected={'A-001': 3, 'A-002': 5} | actual={'A-001': 3, 'A-002': 5} | verdict=PASS | evidence=tests/test_ac2_least_load.py
+AC=2 | item=命中原因含在跟条数 | expected=contain:在跟 3 条 | actual=contain:在跟 3 条 | verdict=PASS | evidence=docs/checks/pytest-sqlite.log
+SUMMARY | checks=20 | failures=0 | verdict=PASS

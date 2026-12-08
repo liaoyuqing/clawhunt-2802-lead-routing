@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "description": "招商线索自动分配规则样例（虚构数据，仅用于回归用例）",
+  "direction_group_map": {
+    "人工智能": "A",
+    "企业服务": "A",
+    "智能制造": "B",
+    "新消费": "B"
+  },
+  "rules": [
+    {
+      "rule_id": "RULE-CHANNEL-OWNER-010",
+      "priority": 10,
+      "when": {"source_types": ["channel"]},
+      "action": {"type": "fixed_owner", "role": "channel_owner"},
+      "hit_reason_template": "source={source} 命中渠道线索直派规则，分配给渠道负责人 {owner_name}（工号 {employee_no}）"
+    },
+    {
+      "rule_id": "RULE-REFERRAL-TEAM-020",
+      "priority": 20,
+      "when": {"source_types": ["member_referral"]},
+      "action": {"type": "referral_group"},
+      "hit_reason_template": "source={source} 命中会员转介绍规则，转介绍人 {referral_name} 归属 {group_name}，组内取在跟线索最少顾问 {owner_name}（工号 {employee_no}，在跟 {load} 条）"
+    },
+    {
+      "rule_id": "RULE-DIRECTION-GROUP-030",
+      "priority": 30,
+      "when": {"source_types": ["official_site", "event"]},
+      "action": {"type": "direction_group"},
+      "hit_reason_template": "source={source} direction={direction} 命中方向归组规则，方向归属 {group_name}，组内取在跟线索最少顾问 {owner_name}（工号 {employee_no}，在跟 {load} 条）"
+    },
+    {
+      "rule_id": "RULE-PUBLIC-POOL-999",
+      "priority": 999,
+      "when": {"fallback": true},
+      "action": {"type": "public_pool"},
+      "hit_reason_template": "source={source} direction={direction} 未命中任何可分配规则：{reason}；线索进入公海并通知主管 {supervisor_name}"
+    }
+  ]
+}

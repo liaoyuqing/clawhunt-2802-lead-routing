@@ -1,0 +1,15 @@
+﻿NEGATIVE-CONTROL | target=tests/test_ac1_ownership.py::test_four_source_leads_route_to_expected_owner
+NEGATIVE-CONTROL | exit_code=1
+E             + public_pool
+
+tests\test_ac1_ownership.py:28: AssertionError
+============================== warnings summary ===============================
+<venv>
+  <venv> DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_ac1_ownership.py::test_four_source_leads_route_to_expected_owner
+1 failed, 1 warning in 0.28s
+NEGATIVE-CONTROL | verdict=DETECTED（映射被对调后断言如期变红）

@@ -1,0 +1,2 @@
+# Optional: required only for the PostgreSQL 16 verification run.
+psycopg[binary]==3.2.3

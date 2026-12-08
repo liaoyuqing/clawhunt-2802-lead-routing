@@ -1,0 +1,4 @@
+﻿command: .venv/Scripts/python.exe -m pytest -q -p no:warnings   (clean copy + fresh venv + pip install -r requirements.txt)
+.........................................                                [100%]
+41 passed in 1.47s
+exit_code=0
