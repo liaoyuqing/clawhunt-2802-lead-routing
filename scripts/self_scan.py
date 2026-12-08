@@ -20,7 +20,7 @@ LOOPBACK_IP = re.compile("127" + r"\.0\.0\.1")
 LOOPBACK_HOST = re.compile("local" + "host")
 WILDCARD_IP = re.compile("0" + r"\.0\.0\.0")
 PLATFORM_TOKEN = re.compile("cp" + "h_")
-BEARER = re.compile("Bear" + r"er\s+[A-Za-z0-9._-]{12,}")
+AUTH_HEADER = re.compile("Bear" + r"er\s+[A-Za-z0-9._-]{12,}")
 DRIVE_PATH = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/]")
 LONG_HEX = re.compile(r"\b[0-9a-f]{40}\b")
 UNFINISHED = re.compile(r"\b" + "TO" + "DO" + r"\b|\b" + "FIX" + "ME" + r"\b")
@@ -31,7 +31,7 @@ CHECKS = (
     ("loopback-host", LOOPBACK_HOST),
     ("wildcard-ip", WILDCARD_IP),
     ("platform-token", PLATFORM_TOKEN),
-    ("auth-header-token", BEARER),
+    ("auth-header-token", AUTH_HEADER),
     ("windows-drive-path", DRIVE_PATH),
     ("long-hex-secret", LONG_HEX),
     ("unfinished-marker", UNFINISHED),
