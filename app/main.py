@@ -4,13 +4,20 @@ from __future__ import annotations
 import uuid
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query, Response
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from sqlalchemy import select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
 from app import models
 from app.assignment import active_lead_count, create_lead
+from app.auth import (
+    SIGNATURE_HEADER,
+    TIMESTAMP_HEADER,
+    AuthConfigError,
+    resolve_auth,
+    verify_signature,
+)
 from app.db import Base, database_url, make_engine, make_sessionmaker
 from app.rules import load_rules
 from app.schemas import (
@@ -61,8 +68,16 @@ def create_app(
     engine: Engine | None = None,
     rules_path: str | Path | None = None,
     create_schema: bool = True,
+    auth_mode: str | None = None,
+    gateway_secret: str | None = None,
 ) -> FastAPI:
-    """Build the ASGI app; tests inject their own engine."""
+    """Build the ASGI app; tests inject their own engine.
+
+    auth_mode/auth_secret default to CRM_AUTH_MODE / CRM_GATEWAY_SECRET. In the
+    default production mode a missing gateway secret raises AuthConfigError, so
+    the process refuses to start instead of accepting bare identity headers.
+    """
+    auth = resolve_auth(auth_mode, gateway_secret)
     resolved_engine = engine or make_engine(database_url())
     if create_schema:
         Base.metadata.create_all(resolved_engine)
@@ -77,6 +92,7 @@ def create_app(
     app.state.engine = resolved_engine
     app.state.session_factory = session_factory
     app.state.rules = config
+    app.state.auth = auth
 
     def get_session():
         session = session_factory()
@@ -85,11 +101,23 @@ def create_app(
         finally:
             session.close()
 
-    def require_operator(
+    async def require_operator(
+        request: Request,
         x_org_id: str | None = Header(default=None, alias="X-Org-Id"),
         x_operator_id: str | None = Header(default=None, alias="X-Operator-Id"),
+        x_gateway_timestamp: str | None = Header(default=None, alias=TIMESTAMP_HEADER),
+        x_gateway_signature: str | None = Header(default=None, alias=SIGNATURE_HEADER),
         session: Session = Depends(get_session),
     ) -> tuple[models.Org, uuid.UUID]:
+        body = await request.body()
+        verify_signature(
+            auth,
+            method=request.method,
+            path=request.url.path,
+            timestamp=x_gateway_timestamp,
+            signature=x_gateway_signature,
+            body=body,
+        )
         if not x_operator_id:
             raise HTTPException(status_code=401, detail="缺少操作人标识")
         if not x_org_id:
@@ -260,5 +288,12 @@ def create_app(
     return app
 
 
-app = create_app()
+def _build_module_app() -> FastAPI:
+    try:
+        return create_app()
+    except AuthConfigError as exc:
+        raise RuntimeError(f"启动失败：{exc}") from exc
+
+
+app = _build_module_app()
 

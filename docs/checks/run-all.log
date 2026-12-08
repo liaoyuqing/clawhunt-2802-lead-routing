@@ -1,0 +1,25 @@
+﻿RUN-ALL | step=离线确定性用例 | exit_code=0 | verdict=PASS
+<venv>
+  <venv> DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 1 warning in 0.04s
+RUN-ALL | step=全量用例 | exit_code=0 | verdict=PASS
+<venv>
+  <venv> DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+61 passed, 1 warning in 1.42s
+RUN-ALL | step=AC 状态表 | exit_code=0 | verdict=PASS
+AC=3 | item=规则ID取自规则配置 | expected=True | actual=True | verdict=PASS | evidence=tests/test_ac3_rule_trace.py
+AC=3 | item=规则优先级序列 | expected=[30, 30, 20, 10, 999] | actual=[30, 30, 20, 10, 999] | verdict=PASS | evidence=tests/test_ac3_rule_trace.py
+AC=2 | item=A组线索承接人 | expected=A-001 | actual=A-001 | verdict=PASS | evidence=tests/test_ac2_least_load.py
+AC=2 | item=候选负载快照 | expected={'A-001': 3, 'A-002': 5} | actual={'A-001': 3, 'A-002': 5} | verdict=PASS | evidence=tests/test_ac2_least_load.py
+AC=2 | item=命中原因含在跟条数 | expected=contain:在跟 3 条 | actual=contain:在跟 3 条 | verdict=PASS | evidence=docs/checks/pytest-sqlite.log
+SUMMARY | checks=20 | failures=0 | verdict=PASS
+RUN-ALL | step=仓库卫生闸门 | exit_code=0 | verdict=PASS
+SELF-SCAN | files=41 | checks=9
+SELF-SCAN | hits=0 | verdict=PASS
+RUN-ALL | steps=4 | failures=0

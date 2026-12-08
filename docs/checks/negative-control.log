@@ -11,5 +11,5 @@ tests\test_ac1_ownership.py:28: AssertionError
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ===========================
 FAILED tests/test_ac1_ownership.py::test_four_source_leads_route_to_expected_owner
-1 failed, 1 warning in 0.28s
+1 failed, 1 warning in 0.21s
 NEGATIVE-CONTROL | verdict=DETECTED（映射被对调后断言如期变红）

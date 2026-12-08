@@ -1,0 +1,27 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0 -- <venv>
+cachedir: .pytest_cache
+rootdir: <abs-path>
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_auth.py::test_production_without_secret_refuses_to_start PASSED [ 11%]
+tests/test_auth.py::test_unknown_auth_mode_refuses_to_start PASSED       [ 22%]
+tests/test_auth.py::test_missing_signature_is_rejected PASSED            [ 33%]
+tests/test_auth.py::test_wrong_signature_is_rejected PASSED              [ 44%]
+tests/test_auth.py::test_expired_timestamp_is_rejected PASSED            [ 55%]
+tests/test_auth.py::test_tampered_body_is_rejected PASSED                [ 66%]
+tests/test_auth.py::test_correctly_signed_request_passes PASSED          [ 77%]
+tests/test_auth.py::test_dev_mode_accepts_bare_identity_headers PASSED   [ 88%]
+tests/test_auth.py::test_signature_is_bound_to_the_exact_timestamp PASSED [100%]
+
+============================== warnings summary ===============================
+<venv>
+  <venv> DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 9 passed, 1 warning in 0.18s =========================
+PRODUCTION-STARTUP | exit_code=1
+RuntimeError: 启动失败：生产模式必须配置 CRM_GATEWAY_SECRET（网关共享密钥），拒绝以裸头启动

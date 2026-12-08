@@ -46,7 +46,7 @@ def new_client():
     session = factory()
     ctx = seed_demo(session)
     session.commit()
-    app = create_app(engine=engine, rules_path=RULES_PATH, create_schema=False)
+    app = create_app(engine=engine, rules_path=RULES_PATH, create_schema=False, auth_mode="dev")
     return TestClient(app), ctx, session
 
 
@@ -146,4 +146,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

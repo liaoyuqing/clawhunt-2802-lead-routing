@@ -15,6 +15,9 @@ from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
+# 用例走 dev 裸头模式：生产模式的验签矩阵由 tests/test_auth.py 单独覆盖。
+os.environ.setdefault("CRM_AUTH_MODE", "dev")
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
@@ -67,7 +70,7 @@ def _clean_tables(engine: Engine):
 
 @pytest.fixture()
 def client(engine: Engine) -> TestClient:
-    app = create_app(engine=engine, rules_path=RULES_PATH, create_schema=False)
+    app = create_app(engine=engine, rules_path=RULES_PATH, create_schema=False, auth_mode="dev")
     with TestClient(app) as test_client:
         yield test_client
 
@@ -98,4 +101,3 @@ def db(engine: Engine):
         yield session
     finally:
         session.close()
-
