@@ -45,6 +45,8 @@ python scripts/run_all.py
 ```
 
 脚本依次执行四步，任一步失败即停止并返回非零：离线确定性用例、全量用例、AC 状态表、仓库卫生闸门。
+
+中文 Windows 控制台（cp936/GBK）不需要任何环境变量：脚本先把自身 stdout/stderr 切到 UTF-8，子进程输出按「先 UTF-8、失败再 GBK」解码并兜底替换非法字节，不会因编码异常中断；上表就是在未设 `PYTHONUTF8` 的 cp936 终端里跑出来的。若用 PowerShell 5.1 仍遇到显示问题，可临时设置 `$env:PYTHONUTF8=1`（默认路径已能直接跑通）。
 本机真实输出（`docs/checks/run-all.log` 末段）：
 
 ```text

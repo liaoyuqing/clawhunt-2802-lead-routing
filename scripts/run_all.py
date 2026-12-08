@@ -25,7 +25,26 @@ STEPS = (
 )
 
 
+def configure_console() -> None:
+    """Make printing safe on a legacy Chinese Windows console (cp936)."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+
+def decode_output(raw: bytes) -> str:
+    """Decode child output without ever emitting U+FFFD."""
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        text = raw.decode("gbk", errors="replace")
+    return text.replace("\ufffd", "?")
+
+
 def main() -> int:
+    configure_console()
     environment = dict(os.environ)
     environment.setdefault("CRM_AUTH_MODE", "dev")
     failures = 0
@@ -36,11 +55,8 @@ def main() -> int:
             cwd=REPO_ROOT,
             env=environment,
             capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
         )
-        output = (completed.stdout + completed.stderr).strip()
+        output = (decode_output(completed.stdout) + decode_output(completed.stderr)).strip()
         tail = "\n".join(output.splitlines()[-6:])
         verdict = "PASS" if completed.returncode == 0 else "FAIL"
         print(f"RUN-ALL | step={label} | exit_code={completed.returncode} | verdict={verdict}")

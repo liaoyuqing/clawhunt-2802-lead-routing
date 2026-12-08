@@ -138,6 +138,11 @@ def scenario_e2e() -> None:
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
     scenario_e2e()
     scenario_ac2()
     print(f"SUMMARY | checks={checks} | failures={failures} | verdict={'PASS' if failures == 0 else 'FAIL'}")

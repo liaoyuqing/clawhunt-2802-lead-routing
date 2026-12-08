@@ -77,6 +77,11 @@ def scan_files(root: Path) -> tuple[int, list[str]]:
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
     count, hits = scan_files(REPO_ROOT)
     print(f"SELF-SCAN | files={count} | checks={len(CHECKS)}")
     if hits:

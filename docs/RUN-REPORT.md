@@ -33,6 +33,8 @@ SELF-SCAN | hits=0 | verdict=PASS
 RUN-ALL | steps=4 | failures=0
 ```
 
+上表是在未设置 `PYTHONUTF8` 的中文 Windows 终端（控制台代码页 936/GBK）里跑出来的，退出码 0：`run_all.py` 先把自身 stdout/stderr 切到 UTF-8，再按「先 UTF-8、失败退 GBK」解码子进程字节流并替换非法字节，因此不会出现 `UnicodeEncodeError: 'gbk' codec ...` 提前中断。
+
 全量用例（`docs/checks/pytest-sqlite.log`）：
 
 ```text
